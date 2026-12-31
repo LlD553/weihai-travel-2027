@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F8FA" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F171E" />
+  <title>威海元旦双人旅行手册 · 2027.01.01–01.03</title>
+  <style>
+    :root {
+      --bg: #F6F8FA;
+      --surface: #FFFFFF;
+      --surface-soft: #EEF3F7;
+      --ink: #14222E;
+      --ink-muted: #526474;
+      --ink-subtle: #6E8091;
+      --border: #DCE5EC;
+      --border-strong: #C2D1DC;
+
+      --sea: #0B6E8A;
+      --sea-soft: rgba(11, 110, 138, 0.11);
+      --day1: #0B6E8A;
+      --day2: #C95B3C;
+      --day3: #2E7D5B;
+      --warn: #B85D19;
+      --warn-bg: #FFF3E6;
+      --warn-border: #F2C99E;
+      --ok: #257350;
+      --ok-bg: #EBF7F1;
+
+      --map-water: #D9ECF4;
+      --map-water-line: #B8D8E6;
+      --map-land: #F4EFE5;
+      --map-land-stroke: #C9BEA9;
+      --map-label: #203240;
+
+      --shadow-sm: 0 1px 2px rgba(20, 34, 46, 0.05);
+      --shadow-md: 0 6px 20px rgba(20, 34, 46, 0.06);
+      --radius: 8px;
+      --radius-sm: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0F171E;
+      --surface: #16222C;
+      --surface-soft: #1D2C38;
+      --ink: #ECF2F7;
+      --ink-muted: #A9BAC8;
+      --ink-subtle: #8296A6;
+      --border: #253644;
+      --border-strong: #354B5D;
+
+      --sea: #4BB6D3;
+      --sea-soft: rgba(75, 182, 211, 0.16);
+      --day1: #4BB6D3;
+      --day2: #EA8363;
+      --day3: #57BD8F;
+      --warn: #F0A35A;
+      --warn-bg: #2D2116;
+      --warn-border: #684423;
+      --ok: #66C99B;
+      --ok-bg: #172C23;
+
+      --map-water: #142B3A;
+      --map-water-line: #1E3E52;
+      --map-land: #242E35;
+      --map-land-stroke: #3F515E;
+      --map-label: #E3EDF5;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 16px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    .brand-meta {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .theme-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-soft);
+    }
+
+    .quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 0 -16px;
+      padding: 10px 16px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav a {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .quick-nav a:hover {
+      color: var(--sea);
+      border-color: var(--sea);
+    }
+
+    section.band {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.band:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+
+    .focus-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sea);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .focus-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .focus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sea);
+      background: var(--sea-soft);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sea);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .tz-clock {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+
+    .focus-event-title {
+      margin: 4px 0 4px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .focus-event-meta {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cd-cell {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-unit {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+    }
+
+    .focus-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .focus-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--sea);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .focus-nav-btn:hover {
+      opacity: 0.92;
+    }
+
+    .map-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-line {
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .map-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--map-water);
+    }
+
+    .map-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .map-node {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .map-node:hover {
+      opacity: 0.82;
+    }
+
+    .map-caption {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .booking-card.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .booking-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .booking-kind {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface-soft);
+      color: var(--sea);
+      white-space: nowrap;
+    }
+
+    .booking-kind.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .booking-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .booking-rows {
+      margin: 0;
+      display: grid;
+      gap: 5px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .booking-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .booking-row .k {
+      flex: 0 0 64px;
+      color: var(--ink-subtle);
+      font-size: 12.5px;
+    }
+
+    .booking-row .v {
+      flex: 1 1 auto;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .booking-note {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .place-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--sea);
+      font-weight: 600;
+      border-bottom: 1px dashed currentColor;
+      padding-bottom: 1px;
+      word-break: break-word;
+    }
+
+    .place-link:hover {
+      opacity: 0.78;
+    }
+
+    .day-block {
+      margin-bottom: 24px;
+    }
+
+    .day-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--day1);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+
+    .day-block[data-day="2"] .day-header { border-left-color: var(--day2); }
+    .day-block[data-day="3"] .day-header { border-left-color: var(--day3); }
+
+    .day-title-wrap {
+      min-width: 0;
+    }
+
+    .day-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-weather {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .day-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost, .btn-primary-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary-sm {
+      background: var(--sea);
+      border-color: var(--sea);
+      color: #FFFFFF;
+    }
+
+    .btn-primary-sm:hover {
+      opacity: 0.92;
+    }
+
+    .day-map-panel {
+      display: none;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .day-map-panel.open {
+      display: block;
+    }
+
+    .day-map-svg {
+      background: var(--map-water);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-map-svg svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .day-map-bar {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .day-leg-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 14px 12px;
+    }
+
+    .leg-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .leg-chip:hover {
+      border-color: var(--sea);
+      color: var(--sea);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 98px minmax(0, 1fr);
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tl-item:last-child {
+      border-bottom: none;
+    }
+
+    .tl-time {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-time .tz {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+    }
+
+    .tl-body {
+      min-width: 0;
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .tl-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tag-book {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    .tag-free {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .tag-confirmed {
+      background: var(--sea-soft);
+      color: var(--sea);
+    }
+
+    .tl-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .tl-places {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+    }
+
+    .todo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .todo-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .todo-item:last-child {
+      border-bottom: none;
+    }
+
+    .todo-prio {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .todo-prio.p0 {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    .todo-prio.p1 {
+      background: var(--sea-soft);
+      color: var(--sea);
+    }
+
+    .todo-text {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .todo-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tip-card h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tip-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      display: grid;
+      gap: 5px;
+    }
+
+    footer.page-foot {
+      padding-top: 20px;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 0 12px 52px;
+      }
+      .quick-nav {
+        margin: 0 -12px;
+        padding: 9px 12px;
+      }
+      .brand h1 {
+        font-size: 18px;
+      }
+      .booking-grid,
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+      .cd-num {
+        font-size: 24px;
+      }
+      .tl-item {
+        grid-template-columns: 80px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px;
+      }
+      .tl-time {
+        font-size: 12.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <h1>威海元旦双人旅行手册</h1>
+        <div class="brand-meta">
+          <span>2027.01.01 – 01.03 · 2人</span>
+          <span>上海虹桥出发 · 全程北京时间 UTC+8</span>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="切换白天黑夜配色">
+        <span id="themeIcon" aria-hidden="true">☀</span>
+        <span id="themeLabel">自动</span>
+      </button>
+    </header>
+
+    <nav class="quick-nav" aria-label="页面导航">
+      <a href="#focus">此刻关注</a>
+      <a href="#overview-map">行程地图</a>
+      <a href="#bookings">已确认预订</a>
+      <a href="#itinerary">逐日行程</a>
+      <a href="#todos">待办清单</a>
+      <a href="#tips">实用贴士</a>
+    </nav>
+
+    <section id="focus" class="band" style="padding-top: 8px;">
+      <div class="focus-card">
+        <div class="focus-top">
+          <span class="focus-badge"><span class="pulse-dot"></span><span id="focusStatus">下一程倒计时</span></span>
+          <span class="tz-clock" id="bjClock">北京时间 --:--:-- (UTC+8)</span>
+        </div>
+        <div class="focus-event-title" id="focusTitle">加载中…</div>
+        <div class="focus-event-meta" id="focusMeta"></div>
+        <div class="countdown-grid" aria-live="polite">
+          <div class="cd-cell"><span class="cd-num" id="cdDays">00</span><span class="cd-unit">天</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cdHours">00</span><span class="cd-unit">时</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cdMins">00</span><span class="cd-unit">分</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cdSecs">00</span><span class="cd-unit">秒</span></div>
+        </div>
+        <div class="focus-footer">
+          <span id="focusHint"></span>
+          <a id="focusNavBtn" class="focus-nav-btn" href="#" target="_blank" rel="noopener">高德导航前往</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview-map" class="band">
+      <div class="section-head">
+        <h2 class="section-title">行程总览地图</h2>
+        <span class="section-sub">点击地图圆点直接唤起高德导航</span>
+      </div>
+      <div class="map-frame">
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-line" style="background: var(--day1);"></span>Day 1 高区雪海（01.01）</span>
+          <span class="legend-item"><span class="legend-line" style="background: var(--day2);"></span>Day 2 荣成天鹅 + 韩乐坊（01.02）</span>
+          <span class="legend-item"><span class="legend-line" style="background: var(--day3);"></span>Day 3 清晨晴雪补拍（01.03）</span>
+          <span class="legend-item">⌂ 宿：国际海景城西区（2晚）</span>
+        </div>
+        <div class="map-svg-wrap">
+          <svg viewBox="0 0 780 390" role="img" aria-label="威海三日行程手绘路线总览图">
+            <defs>
+              <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" />
+              </filter>
+            </defs>
+            <g stroke="var(--map-water-line)" stroke-width="1.3" fill="none" opacity="0.9">
+              <path d="M 30 48 Q 52 40 74 48 T 118 48" />
+              <path d="M 410 54 Q 434 45 458 54 T 506 54" />
+              <path d="M 620 82 Q 644 74 668 82 T 716 82" />
+              <path d="M 640 315 Q 664 307 688 315 T 736 315" />
+              <path d="M 52 332 Q 74 324 96 332 T 140 332" />
+            </g>
+            <path
+              filter="url(#sketch)"
+              d="M 24 375 L 24 190 C 68 175, 112 136, 152 104 C 188 76, 232 78, 272 95 C 316 112, 345 144, 386 154 C 430 165, 478 136, 536 124 C 590 112, 646 118, 690 156 C 726 188, 728 242, 694 276 C 650 318, 578 332, 505 344 C 425 358, 320 364, 210 375 Z"
+              fill="var(--map-land)"
+              stroke="var(--map-land-stroke)"
+              stroke-width="2.4"
+            />
+            <text x="86" y="76" fill="var(--ink-subtle)" font-size="12" font-style="italic">黄海 · 国际海水浴场海岸</text>
+            <text x="536" y="88" fill="var(--ink-subtle)" font-size="12" font-style="italic">荣成北部海岸线</text>
+            <g transform="translate(734, 46)" stroke="var(--ink-subtle)" fill="var(--ink-subtle)">
+              <circle cx="0" cy="0" r="18" fill="none" stroke-width="1" stroke-dasharray="3 2" />
+              <path d="M 0 -13 L 4 2 L 0 -1 L -4 2 Z" />
+              <text x="0" y="-16" text-anchor="middle" font-size="10" stroke="none">N</text>
+            </g>
+            <path
+              filter="url(#sketch)"
+              d="M 225 215 Q 204 176 196 150 Q 178 122 156 108"
+              fill="none"
+              stroke="var(--day1)"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            <path
+              filter="url(#sketch)"
+              d="M 156 108 C 265 106, 372 132, 468 148 C 518 156, 545 144, 578 148 C 635 156, 672 204, 658 250 C 630 286, 468 272, 336 254 C 256 242, 186 196, 156 108"
+              fill="none"
+              stroke="var(--day2)"
+              stroke-width="3.2"
+              stroke-dasharray="7 5"
+              stroke-linecap="round"
+            />
+            <circle
+              cx="156"
+              cy="108"
+              r="21"
+              fill="none"
+              stroke="var(--day3)"
+              stroke-width="2.4"
+              stroke-dasharray="4 3"
+            />
+            <g class="map-node" data-amap-name="威海北站" data-amap-lng="122.054569" data-amap-lat="37.530552">
+              <circle cx="225" cy="215" r="7.5" fill="var(--day1)" stroke="#FFFFFF" stroke-width="2" />
+              <text x="238" y="219" fill="var(--map-label)" font-size="12.5" font-weight="700">威海北站</text>
+              <text x="238" y="234" fill="var(--ink-subtle)" font-size="10.5">01.01 11:10 提前下车</text>
+            </g>
+            <g class="map-node" data-amap-name="山大夜市" data-amap-lng="122.058821" data-amap-lat="37.534987">
+              <circle cx="196" cy="154" r="7" fill="var(--day1)" stroke="#FFFFFF" stroke-width="2" />
+              <text x="208" y="156" fill="var(--map-label)" font-size="12" font-weight="700">山大西门周边</text>
+              <text x="208" y="170" fill="var(--ink-subtle)" font-size="10.5">Day1 午饭</text>
+            </g>
+            <g class="map-node" data-amap-name="威海国际海景城西区A栋" data-amap-lng="122.037282" data-amap-lat="37.547381">
+              <circle cx="156" cy="108" r="9" fill="var(--day3)" stroke="#FFFFFF" stroke-width="2.4" />
+              <text x="156" y="112" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">宿</text>
+              <rect x="26" y="88" width="116" height="40" rx="5" fill="var(--surface)" stroke="var(--day3)" stroke-width="1.3" opacity="0.96" />
+              <text x="34" y="105" fill="var(--ink)" font-size="11.5" font-weight="700">国际海景城西区</text>
+              <text x="34" y="121" fill="var(--day3)" font-size="10.5" font-weight="600">01.01–01.03 连住2晚</text>
+              <text x="171" y="96" fill="var(--map-label)" font-size="11.5" font-weight="700">火炬八街 / 国际海水浴场</text>
+            </g>
+            <g class="map-node" data-amap-name="那香海钻石沙滩浴场" data-amap-lng="122.411955" data-amap-lat="37.419138">
+              <circle cx="468" cy="148" r="7.5" fill="var(--day2)" stroke="#FFFFFF" stroke-width="2" />
+              <text x="468" y="133" text-anchor="middle" fill="var(--map-label)" font-size="12.5" font-weight="700">那香海</text>
+              <text x="468" y="170" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">Day2 上午</text>
+            </g>
+            <g class="map-node" data-amap-name="布鲁威斯号沉船" data-amap-lng="122.488320" data-amap-lat="37.408860">
+              <circle cx="578" cy="148" r="7.5" fill="var(--day2)" stroke="#FFFFFF" stroke-width="2" />
+              <text x="590" y="143" fill="var(--map-label)" font-size="12.5" font-weight="700">布鲁威斯号</text>
+              <text x="590" y="158" fill="var(--ink-subtle)" font-size="10.5">沉船 + 海鸥</text>
+            </g>
+            <g class="map-node" data-amap-name="烟墩角村" data-amap-lng="122.583194" data-amap-lat="37.349012">
+              <circle cx="658" cy="250" r="8" fill="var(--day2)" stroke="#FFFFFF" stroke-width="2" />
+              <text x="646" y="236" text-anchor="end" fill="var(--map-label)" font-size="12.5" font-weight="700">烟墩角村</text>
+              <text x="646" y="252" text-anchor="end" fill="var(--ink-subtle)" font-size="10.5">14:30–16:30 天鹅+海草房</text>
+            </g>
+            <g class="map-node" data-amap-name="韩乐坊夜市" data-amap-lng="122.159751" data-amap-lat="37.434294">
+              <circle cx="336" cy="254" r="7.5" fill="var(--day2)" stroke="#FFFFFF" stroke-width="2" />
+              <text x="336" y="276" text-anchor="middle" fill="var(--map-label)" font-size="12.5" font-weight="700">韩乐坊</text>
+              <text x="336" y="291" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">Day2 18:15 晚饭+夜市</text>
+            </g>
+          </svg>
+        </div>
+        <div class="map-caption">
+          <span>每晚住宿：01.01 晚、01.02 晚均住国际海景城西区-A栋（火炬八街步行圈）</span>
+          <span>所有时间按 UTC+8 标注</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="bookings" class="band">
+      <div class="section-head">
+        <h2 class="section-title">已确认预订</h2>
+        <span class="section-sub">敏感单号/座位号/证件号已脱敏</span>
+      </div>
+      <div class="booking-grid">
+        <article class="booking-card">
+          <div class="booking-head">
+            <h3 class="booking-title">去程第 1 段 · K4390</h3>
+            <span class="booking-kind">已出票</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="k">出发</span><span class="v">2027-01-01 00:10 (UTC+8) · <a class="place-link" data-amap-name="上海虹桥火车站" data-amap-lng="121.320445" data-amap-lat="31.194087" href="#">上海虹桥站</a></span></div>
+            <div class="booking-row"><span class="k">到达</span><span class="v">2027-01-01 05:01 (UTC+8) · <a class="place-link" data-amap-name="青岛北站" data-amap-lng="120.374642" data-amap-lat="36.169573" href="#">青岛北站</a></span></div>
+            <div class="booking-row"><span class="k">席别/人数</span><span class="v">二等座（静音车厢） · 2人同行</span></div>
+            <div class="booking-row"><span class="k">客服电话</span><span class="v"><a class="place-link" href="tel:12306">12306</a>（铁路客服）</span></div>
+          </div>
+        </article>
+
+        <article class="booking-card">
+          <div class="booking-head">
+            <h3 class="booking-title">去程第 2 段 · K6083</h3>
+            <span class="booking-kind">已出票 · 提前下车</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="k">出发</span><span class="v">2027-01-01 09:27 (UTC+8) · <a class="place-link" data-amap-name="青岛北站" data-amap-lng="120.374642" data-amap-lat="36.169573" href="#">青岛北站</a>（中转 4h26m）</span></div>
+            <div class="booking-row"><span class="k">下车站</span><span class="v"><strong>2027-01-01 11:10 (UTC+8) · <a class="place-link" data-amap-name="威海北站" data-amap-lng="122.054569" data-amap-lat="37.530552" href="#">威海北站</a></strong>（票面终点 11:26 牟平）</span></div>
+            <div class="booking-row"><span class="k">客服电话</span><span class="v"><a class="place-link" href="tel:12306">12306</a>（铁路客服）</span></div>
+          </div>
+          <div class="booking-note">
+            经停提醒：K6083 在威海北站仅停靠 <strong>2 分钟（11:10–11:12）</strong>，11:02 前就拿好行李到车门口等候，避免坐过站到牟平。
+          </div>
+        </article>
+
+        <article class="booking-card full-span">
+          <div class="booking-head">
+            <h3 class="booking-title">住宿 · 超一线全景观海/双大床/俯瞰完整海岸（2晚）</h3>
+            <span class="booking-kind">已预订</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="k">入离时间</span><span class="v">2027-01-01 14:00 后入住 — 2027-01-03 12:00 前离店（UTC+8）</span></div>
+            <div class="booking-row"><span class="k">地址</span><span class="v"><a class="place-link" data-amap-name="威海环翠区国际海景城西区A栋" data-amap-lng="122.037282" data-amap-lat="37.547381" href="#">威海市环翠区国际海景城西区-A栋</a>（整套 60㎡ · 1室2床1卫）</span></div>
+            <div class="booking-row"><span class="k">联系电话</span><span class="v">在预订 App 订单页点击「致电房东」（保护隐私不公开个人号码）</span></div>
+            <div class="booking-row"><span class="k">退改规则</span><span class="v">2027-01-01 00:00 (UTC+8) 前可免费取消</span></div>
+          </div>
+          <div class="booking-note">
+            入住关键：需提前在订单页完成「线上入住登记」，01-01 <strong>14:00 后才下发开门方式</strong>。先联系房东确认中午能否提早放行李；若不行，可直接带行李在山大周边吃完午饭再过来。
+          </div>
+        </article>
+
+        <article class="booking-card full-span">
+          <div class="booking-head">
+            <h3 class="booking-title">待补齐的关键预订</h3>
+            <span class="booking-kind warn">需尽快下单</span>
+          </div>
+          <div class="booking-rows">
+            <div class="booking-row"><span class="k">01.02 荣成</span><span class="v">2–8人纯荣成商务小团（或独立包车）尚未下单，建议选「含烟墩角村 + 傍晚韩乐坊下车」</span></div>
+            <div class="booking-row"><span class="k">01.03 返程</span><span class="v">回上海高铁/机票尚未购买（锚定条件：21:00 UTC+8 前抵沪）</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="itinerary" class="band">
+      <div class="section-head">
+        <h2 class="section-title">逐日行程</h2>
+        <span class="section-sub">左侧时间均为 UTC+8 · 所有景点免费免预约</span>
+      </div>
+
+      <article class="day-block" data-day="1">
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <h3 class="day-title">Day 1 · 1月1日（周五）抵威海 · 慢逛火炬八街雪海</h3>
+            <div class="day-weather">天气预报：小到中雪、局部大雪，-7℃ ~ -2℃，北风 6–7 级 · 日落约 16:43</div>
+          </div>
+          <div class="day-actions">
+            <button type="button" class="btn-ghost day-map-toggle" data-target="dayMap1" aria-expanded="false">展开当日路线图</button>
+            <a class="btn-primary-sm" data-amap-route="day1" href="#" target="_blank" rel="noopener">一键多点导航</a>
+          </div>
+        </div>
+
+        <div class="day-map-panel" id="dayMap1">
+          <div class="day-map-svg">
+            <svg viewBox="0 0 720 150" role="img" aria-label="Day 1 路线示意图">
+              <rect width="720" height="150" fill="var(--map-water)" />
+              <path d="M 68 82 Q 210 56 266 82 T 462 78 T 644 74" fill="none" stroke="var(--day1)" stroke-width="3.2" stroke-dasharray="6 4" />
+              <g class="map-node" data-amap-name="威海北站" data-amap-lng="122.054569" data-amap-lat="37.530552">
+                <circle cx="68" cy="82" r="8" fill="var(--day1)" stroke="#FFF" stroke-width="2" />
+                <text x="68" y="110" text-anchor="middle" fill="var(--map-label)" font-size="12" font-weight="700">1. 威海北站</text>
+                <text x="68" y="126" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">11:10 下车</text>
+              </g>
+              <g class="map-node" data-amap-name="山大夜市" data-amap-lng="122.058821" data-amap-lat="37.534987">
+                <circle cx="266" cy="82" r="8" fill="var(--day1)" stroke="#FFF" stroke-width="2" />
+                <text x="266" y="110" text-anchor="middle" fill="var(--map-label)" font-size="12" font-weight="700">2. 山大西门餐馆</text>
+                <text x="266" y="126" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">打车约6分钟</text>
+              </g>
+              <g class="map-node" data-amap-name="威海环翠区国际海景城西区A栋" data-amap-lng="122.037282" data-amap-lat="37.547381">
+                <circle cx="462" cy="78" r="8" fill="var(--day1)" stroke="#FFF" stroke-width="2" />
+                <text x="462" y="106" text-anchor="middle" fill="var(--map-label)" font-size="12" font-weight="700">3. 国际海景城民宿</text>
+                <text x="462" y="122" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">14:00 入住</text>
+              </g>
+              <g class="map-node" data-amap-name="火炬八街" data-amap-lng="122.036514" data-amap-lat="37.549412">
+                <circle cx="644" cy="74" r="8" fill="var(--day1)" stroke="#FFF" stroke-width="2" />
+                <text x="644" y="102" text-anchor="middle" fill="var(--map-label)" font-size="12" font-weight="700">4. 火炬八街 &amp; 浴场</text>
+                <text x="644" y="118" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">步行即达</text>
+              </g>
+            </svg>
+          </div>
+          <div class="day-map-bar">
+            <span>全天都在高区 5 公里内，零折返 · 雪天建议网约车短驳 + 步行</span>
+            <a class="place-link" data-amap-route="day1" href="#" target="_blank" rel="noopener">高德打开全天路线</a>
+          </div>
+          <div class="day-leg-links">
+            <a class="leg-chip" data-amap-leg="122.054569,37.530552,威海北站|122.058821,37.534987,山大夜市周边" href="#" target="_blank" rel="noopener">段1：北站 → 山大西门</a>
+            <a class="leg-chip" data-amap-leg="122.058821,37.534987,山大夜市周边|122.037282,37.547381,国际海景城西区A栋" href="#" target="_blank" rel="noopener">段2：山大西门 → 民宿</a>
+            <a class="leg-chip" data-amap-leg="122.037282,37.547381,国际海景城西区A栋|122.036514,37.549412,火炬八街" href="#" target="_blank" rel="noopener">段3：民宿 → 火炬八街（步行）</a>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">00:10–05:01<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">上海虹桥 → 青岛北（K4390）</span>
+                <span class="tag tag-confirmed">已出票</span>
+              </div>
+              <p class="tl-desc">通宵车次且静音车厢，带颈枕、眼罩与厚外套保暖。提前至少 30 分钟进站。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="上海虹桥火车站" data-amap-lng="121.320445" data-amap-lat="31.194087" href="#">上海虹桥站</a>
+                <a class="place-link" data-amap-name="青岛北站" data-amap-lng="120.374642" data-amap-lat="36.169573" href="#">青岛北站</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">05:01–09:27<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">青岛北站中转候车（4小时26分）</span>
+              </div>
+              <p class="tl-desc">凌晨寒冬不建议出站折腾，站内找暖和角落吃早饭、补觉休息，给手机充满电。</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">09:27–11:10<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">青岛北 → 威海北（K6083 提前下车）</span>
+                <span class="tag tag-confirmed">已出票</span>
+              </div>
+              <p class="tl-desc"><strong>11:10 停靠威海北站，仅停 2 分钟</strong>，11:00 就收拾行李到车门口准备下车。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="威海北站" data-amap-lng="122.054569" data-amap-lat="37.530552" href="#">威海北站</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">11:30–13:30<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">山大夜市周边室内餐馆午饭</span>
+              </div>
+              <p class="tl-desc">山大夜市本身晚上才摆摊，中午去山大西南门/文化西路沿街常驻馆子吃热乎海鲜面、鲅鱼水饺或胶东菜，顺便拖到接近 14:00 入住。下雪天提前网约车叫车。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="山大夜市" data-amap-lng="122.058821" data-amap-lat="37.534987" href="#">山大夜市周边</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">14:00–14:30<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">国际海景城西区-A栋 办理入住</span>
+                <span class="tag tag-confirmed">已预订</span>
+              </div>
+              <p class="tl-desc">山大西门打车约 8–10 分钟到小区。14:00 后获取开门密码，放行李换上防滑鞋、全套防风装备，稍微喘口气。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="威海环翠区国际海景城西区A栋" data-amap-lng="122.037282" data-amap-lat="37.547381" href="#">国际海景城西区-A栋</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">14:40–16:40<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">火炬八街 → 国际海水浴场赏雪海</span>
+                <span class="tag tag-free">免费免预约</span>
+              </div>
+              <p class="tl-desc">楼下步行即达。雪天坡道湿滑慢走，拍完彩房子下到沙滩看落雪大海，冷了钻进沿街海景咖啡馆暖身。因通宵乘车加 6–7 级大风，今天不硬塞猫头山。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="火炬八街" data-amap-lng="122.036514" data-amap-lat="37.549412" href="#">火炬八街</a>
+                <a class="place-link" data-amap-name="威海国际海水浴场" data-amap-lng="122.042254" data-amap-lat="37.544638" href="#">国际海水浴场</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">18:00–19:30<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">高区晚饭（欧乐坊或火炬八街周边）</span>
+              </div>
+              <p class="tl-desc">吃热乎蒸汽海鲜、海肠捞饭或海鲜疙瘩汤，早点回民宿补觉，为第二天荣成养精蓄锐。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="欧乐坊" data-amap-lng="122.056603" data-amap-lat="37.530097" href="#">欧乐坊商圈</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="day-block" data-day="2">
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <h3 class="day-title">Day 2 · 1月2日（周六）荣成看沉船与天鹅 + 韩乐坊夜宵</h3>
+            <div class="day-weather">天气预报：多云转阴、局部小雪，-4℃ ~ 0℃，风力较前日减弱 · 日落约 16:44</div>
+          </div>
+          <div class="day-actions">
+            <button type="button" class="btn-ghost day-map-toggle" data-target="dayMap2" aria-expanded="false">展开当日路线图</button>
+            <a class="btn-primary-sm" data-amap-route="day2" href="#" target="_blank" rel="noopener">一键多点导航</a>
+          </div>
+        </div>
+
+        <div class="day-map-panel" id="dayMap2">
+          <div class="day-map-svg">
+            <svg viewBox="0 0 720 155" role="img" aria-label="Day 2 荣成与韩乐坊路线示意图">
+              <rect width="720" height="155" fill="var(--map-water)" />
+              <path d="M 62 72 Q 165 44 214 72 T 368 68 T 522 76 T 658 84" fill="none" stroke="var(--day2)" stroke-width="3.2" stroke-dasharray="6 4" />
+              <g class="map-node" data-amap-name="威海环翠区国际海景城西区A栋" data-amap-lng="122.037282" data-amap-lat="37.547381">
+                <circle cx="62" cy="72" r="8" fill="var(--day2)" stroke="#FFF" stroke-width="2" />
+                <text x="62" y="102" text-anchor="middle" fill="var(--map-label)" font-size="11.5" font-weight="700">1. 民宿出发</text>
+                <text x="62" y="118" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">09:30</text>
+              </g>
+              <g class="map-node" data-amap-name="那香海钻石沙滩浴场" data-amap-lng="122.411955" data-amap-lat="37.419138">
+                <circle cx="214" cy="72" r="8" fill="var(--day2)" stroke="#FFF" stroke-width="2" />
+                <text x="214" y="102" text-anchor="middle" fill="var(--map-label)" font-size="11.5" font-weight="700">2. 那香海</text>
+                <text x="214" y="118" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">车程约60分</text>
+              </g>
+              <g class="map-node" data-amap-name="布鲁威斯号沉船" data-amap-lng="122.488320" data-amap-lat="37.408860">
+                <circle cx="368" cy="68" r="8" fill="var(--day2)" stroke="#FFF" stroke-width="2" />
+                <text x="368" y="98" text-anchor="middle" fill="var(--map-label)" font-size="11.5" font-weight="700">3. 布鲁威斯号</text>
+                <text x="368" y="114" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">车程约10分</text>
+              </g>
+              <g class="map-node" data-amap-name="烟墩角村" data-amap-lng="122.583194" data-amap-lat="37.349012">
+                <circle cx="522" cy="76" r="8" fill="var(--day2)" stroke="#FFF" stroke-width="2" />
+                <text x="522" y="106" text-anchor="middle" fill="var(--map-label)" font-size="11.5" font-weight="700">4. 烟墩角村</text>
+                <text x="522" y="122" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">车程约40分</text>
+              </g>
+              <g class="map-node" data-amap-name="韩乐坊夜市" data-amap-lng="122.159751" data-amap-lat="37.434294">
+                <circle cx="658" cy="84" r="8" fill="var(--day2)" stroke="#FFF" stroke-width="2" />
+                <text x="658" y="114" text-anchor="middle" fill="var(--map-label)" font-size="11.5" font-weight="700">5. 韩乐坊</text>
+                <text x="658" y="130" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">返程约70分</text>
+              </g>
+            </svg>
+          </div>
+          <div class="day-map-bar">
+            <span>全天总车程约 3.5 小时，单向顺路不回头 · 建议跟小团或本地包车</span>
+            <a class="place-link" data-amap-route="day2" href="#" target="_blank" rel="noopener">高德打开全天路线</a>
+          </div>
+          <div class="day-leg-links">
+            <a class="leg-chip" data-amap-leg="122.037282,37.547381,国际海景城西区A栋|122.411955,37.419138,那香海钻石沙滩浴场" href="#" target="_blank" rel="noopener">段1：民宿 → 那香海</a>
+            <a class="leg-chip" data-amap-leg="122.411955,37.419138,那香海钻石沙滩浴场|122.488320,37.408860,布鲁威斯号沉船" href="#" target="_blank" rel="noopener">段2：那香海 → 布鲁威斯号</a>
+            <a class="leg-chip" data-amap-leg="122.488320,37.408860,布鲁威斯号沉船|122.583194,37.349012,烟墩角村" href="#" target="_blank" rel="noopener">段3：沉船 → 烟墩角</a>
+            <a class="leg-chip" data-amap-leg="122.583194,37.349012,烟墩角村|122.159751,37.434294,韩乐坊夜市" href="#" target="_blank" rel="noopener">段4：烟墩角 → 韩乐坊</a>
+            <a class="leg-chip" data-amap-leg="122.159751,37.434294,韩乐坊夜市|122.037282,37.547381,国际海景城西区A栋" href="#" target="_blank" rel="noopener">段5：韩乐坊 → 民宿</a>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">09:30–10:30<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">出发前往荣成东线（车程约 60 分钟）</span>
+                <span class="tag tag-book">需提前订小团/包车</span>
+              </div>
+              <p class="tl-desc">2人推荐在携程/飞猪订 2–8 人纯荣成商务小团；下单前确认两点：含<strong>烟墩角村</strong>（不是只去天鹅湖）、傍晚顺路在<strong>韩乐坊</strong>下车。实际出发时间以成团通知为准。</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">10:30–11:30<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">那香海钻石沙滩</span>
+                <span class="tag tag-free">免费免预约</span>
+              </div>
+              <p class="tl-desc">守望者二号木屋、雪地沙滩与海岸礁石。海风冷可进商圈喝杯热饮再上车。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="那香海钻石沙滩浴场" data-amap-lng="122.411955" data-amap-lat="37.419138" href="#">那香海钻石沙滩浴场</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">11:40–12:40<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">布鲁威斯号沉船</span>
+                <span class="tag tag-free">免费免预约</span>
+              </div>
+              <p class="tl-desc">距那香海仅 10 分钟车程。西侧拍沉船全景，东侧拍成群海鸥；准备少量面包屑或玉米粒即可引鸥，海边风最大注意手部保暖。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="布鲁威斯号沉船" data-amap-lng="122.488320" data-amap-lat="37.408860" href="#">布鲁威斯号沉船</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">12:45–13:50<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">荣成沿途午饭（成山镇或沉船对面）</span>
+              </div>
+              <p class="tl-desc">就近吃热汤面、海菜包子、炖杂鱼，控制在 1 小时左右，确保下午有充裕时间给烟墩角。</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">14:30–16:40<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">烟墩角村 · 大天鹅与海草房</span>
+                <span class="tag tag-free">免费免预约</span>
+              </div>
+              <p class="tl-desc">全日核心看点。15:00–16:30 光线柔和且天鹅最活跃，拍海草房配天鹅同框；投喂只用村口买的<strong>玉米粒</strong>，不要喂面包。16:44 日落，天黑后动身返程。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="烟墩角村" data-amap-lng="122.583194" data-amap-lat="37.349012" href="#">烟墩角村</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">18:15–20:30<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">经区韩乐坊 · 韩餐晚饭 + 逛夜市</span>
+                <span class="tag tag-free">免费免预约</span>
+              </div>
+              <p class="tl-desc">从烟墩角返程约 70 分钟直达韩乐坊下车。热门烤肉/脊骨汤/部队锅在返程车上提前线上取号少排队；饭后逛丽水门和鱼饼、炸鸡小摊，结束后打车回国际海景城（约 25–30 分钟）。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="韩乐坊夜市" data-amap-lng="122.159751" data-amap-lat="37.434294" href="#">韩乐坊夜市</a>
+                <a class="place-link" data-amap-name="威海环翠区国际海景城西区A栋" data-amap-lng="122.037282" data-amap-lat="37.547381" href="#">返回民宿</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="day-block" data-day="3">
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <h3 class="day-title">Day 3 · 1月3日（周日）晴天早拍火炬八街 · 返程待定</h3>
+            <div class="day-weather">天气预报：转晴少云，-4℃ ~ 4℃，风力 3–4 级（三天光线最通透）· 日出约 07:05</div>
+          </div>
+          <div class="day-actions">
+            <button type="button" class="btn-ghost day-map-toggle" data-target="dayMap3" aria-expanded="false">展开当日路线图</button>
+            <a class="btn-primary-sm" data-amap-route="day3" href="#" target="_blank" rel="noopener">一键多点导航</a>
+          </div>
+        </div>
+
+        <div class="day-map-panel" id="dayMap3">
+          <div class="day-map-svg">
+            <svg viewBox="0 0 720 140" role="img" aria-label="Day 3 早晨步行路线示意图">
+              <rect width="720" height="140" fill="var(--map-water)" />
+              <path d="M 110 72 Q 250 48 360 72 T 610 72" fill="none" stroke="var(--day3)" stroke-width="3.2" stroke-dasharray="6 4" />
+              <g class="map-node" data-amap-name="威海环翠区国际海景城西区A栋" data-amap-lng="122.037282" data-amap-lat="37.547381">
+                <circle cx="110" cy="72" r="8" fill="var(--day3)" stroke="#FFF" stroke-width="2" />
+                <text x="110" y="102" text-anchor="middle" fill="var(--map-label)" font-size="12" font-weight="700">1. 民宿下楼</text>
+              </g>
+              <g class="map-node" data-amap-name="火炬八街" data-amap-lng="122.036514" data-amap-lat="37.549412">
+                <circle cx="360" cy="72" r="8" fill="var(--day3)" stroke="#FFF" stroke-width="2" />
+                <text x="360" y="102" text-anchor="middle" fill="var(--map-label)" font-size="12" font-weight="700">2. 火炬八街晴雪</text>
+                <text x="360" y="118" text-anchor="middle" fill="var(--ink-subtle)" font-size="10.5">08:00 人最少</text>
+              </g>
+              <g class="map-node" data-amap-name="威海国际海水浴场" data-amap-lng="122.042254" data-amap-lat="37.544638">
+                <circle cx="610" cy="72" r="8" fill="var(--day3)" stroke="#FFF" stroke-width="2" />
+                <text x="610" y="102" text-anchor="middle" fill="var(--map-label)" font-size="12" font-weight="700">3. 国际海水浴场晨光</text>
+              </g>
+            </svg>
+          </div>
+          <div class="day-map-bar">
+            <span>全程步行 5 分钟内 · 返程票确定后补齐送站/送机段</span>
+            <a class="place-link" data-amap-route="day3" href="#" target="_blank" rel="noopener">高德打开晨间路线</a>
+          </div>
+          <div class="day-leg-links">
+            <a class="leg-chip" data-amap-leg="122.037282,37.547381,国际海景城西区A栋|122.036514,37.549412,火炬八街" href="#" target="_blank" rel="noopener">民宿 → 火炬八街</a>
+            <a class="leg-chip" data-amap-leg="122.036514,37.549412,火炬八街|122.042254,37.544638,威海国际海水浴场" href="#" target="_blank" rel="noopener">火炬八街 → 国际海水浴场</a>
+            <a class="leg-chip" data-amap-leg="122.037282,37.547381,国际海景城西区A栋|122.054569,37.530552,威海北站" href="#" target="_blank" rel="noopener">备用：民宿 → 威海北站（约10分）</a>
+            <a class="leg-chip" data-amap-leg="122.037282,37.547381,国际海景城西区A栋|122.228661,37.187042,威海大水泊国际机场" href="#" target="_blank" rel="noopener">备用：民宿 → 大水泊机场（约1小时）</a>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">08:00–09:15<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">晴雪清晨 · 拍无人火炬八街与晨海</span>
+                <span class="tag tag-free">免费免预约</span>
+              </div>
+              <p class="tl-desc">住火炬八街旁的最大优势：1 月 3 日转晴升温、蓝海配残雪最出片，9 点前几乎没有旅行团，拍完慢悠悠吃顿早饭。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="火炬八街" data-amap-lng="122.036514" data-amap-lat="37.549412" href="#">火炬八街</a>
+                <a class="place-link" data-amap-name="威海国际海水浴场" data-amap-lng="122.042254" data-amap-lat="37.544638" href="#">国际海水浴场</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time">12:00 前<span class="tz">UTC+8</span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <span class="tl-title">退房与返程（待买票后更新）</span>
+                <span class="tag tag-book">返程票未买</span>
+              </div>
+              <p class="tl-desc">民宿要求 12:00 前离店。若买到威海北站高铁，车程约 10 分钟；若飞上海大水泊机场（约 51 公里），雪后路面留足 1.5 小时赴机场时间。锚定 21:00 前抵沪。</p>
+              <div class="tl-places">
+                <a class="place-link" data-amap-name="威海北站" data-amap-lng="122.054569" data-amap-lat="37.530552" href="#">威海北站</a>
+                <a class="place-link" data-amap-name="威海大水泊国际机场" data-amap-lng="122.228661" data-amap-lat="37.187042" href="#">威海大水泊机场</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="todos" class="band">
+      <div class="section-head">
+        <h2 class="section-title">待办清单</h2>
+        <span class="section-sub">纯文本列表 · 办完一项通知更新页面</span>
+      </div>
+      <ul class="todo-list">
+        <li class="todo-item">
+          <span class="todo-prio p0">立即</span>
+          <div class="todo-text">
+            预订 1月2日 荣成一日 2–8 人纯玩商务小团（或独立包车）
+            <span class="todo-sub">付款前跟客服留存文字确认：行程含「烟墩角村」非天鹅湖、傍晚可顺路在「韩乐坊」下车、雪天前一日免费退改。</span>
+          </div>
+        </li>
+        <li class="todo-item">
+          <span class="todo-prio p0">立即</span>
+          <div class="todo-text">
+            购买 1月3日 威海 → 上海返程票（需满足 21:00 UTC+8 前抵沪）
+            <span class="todo-sub">元旦返程高峰易售罄，优先看威海北站高铁或下午大水泊机场航班；出票后发截图补齐 Day 3 行程。</span>
+          </div>
+        </li>
+        <li class="todo-item">
+          <span class="todo-prio p0">出发前</span>
+          <div class="todo-text">
+            完成国际海景城民宿「线上入住登记」并联系房东
+            <span class="todo-sub">核实 1月1日 中午能否提前放行李；14:00 后再留意订单页下发开门方式。</span>
+          </div>
+        </li>
+        <li class="todo-item">
+          <span class="todo-prio p1">打包</span>
+          <div class="todo-text">
+            备齐抗 7 级海风雪天装备与手机防关机物品
+            <span class="todo-sub">防滑靴、防风帽、围巾、触屏手套、暖宝宝（贴手机背面+脚底）、大容量充电宝、身份证原件、颈枕耳塞（通宵火车用）。</span>
+          </div>
+        </li>
+        <li class="todo-item">
+          <span class="todo-prio p1">车上</span>
+          <div class="todo-text">
+            K6083 设好 11:00 闹钟，提前到车门口等威海北站下车
+            <span class="todo-sub">11:10 到威海北、11:12 即发车，停靠仅 2 分钟，别坐过站到牟平。</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="tips" class="band">
+      <div class="section-head">
+        <h2 class="section-title">实用贴士</h2>
+        <span class="section-sub">针对今年元旦寒潮降雪整理</span>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h3>天气与穿衣</h3>
+          <ul>
+            <li>01.01 降雪降温加 6–7 级北风，海边无遮挡，体感比预报（-7℃~-2℃）低 5℃ 以上。</li>
+            <li>鞋底防滑比好看重要，火炬八街坡道和沙滩礁石雪后易结暗冰。</li>
+            <li>低温海风下手机掉电极快，背面贴一片暖宝宝可防自动关机。</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h3>交通与避坑</h3>
+          <ul>
+            <li>不建议租车或骑小电驴：元旦有道路结冰预警，市区打车 + 荣成小团最稳。</li>
+            <li>雪天打车排队时间长，出门前提前 10 分钟在网约车平台叫车。</li>
+            <li>刘公岛冬季大风易停航且耗大半天，这次短途行程不建议临时加塞。</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h3>日落与观鸟窗口</h3>
+          <ul>
+            <li>1 月初威海日出约 07:05、日落约 16:43，16:30 后光线骤暗。</li>
+            <li>烟墩角看天鹅黄金时段为 14:30–16:30，仅用玉米粒投喂，别喂面包。</li>
+            <li>全部已排点位均免费全天开放，无元旦闭馆或抢票预约门槛。</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h3>吃喝节奏提醒</h3>
+          <ul>
+            <li>山大夜市仅晚间摆摊，Day 1 中午直接去山大西门周边室内馆子吃热菜。</li>
+            <li>韩乐坊 18:00 后热门韩餐常排队，01.02 从烟墩角回城车上可提前线上取号。</li>
+            <li>海鲜选明码标价连锁或点评高分老店，避开海边拉客的“时价”大排档。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <span>威海元旦双人旅行手册 · 零外部依赖 · 支持离线打开</span>
+      <span>点击任意地点均直接调用高德地图导航</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById("themeToggle");
+      var themeIcon = document.getElementById("themeIcon");
+      var themeLabel = document.getElementById("themeLabel");
+      var mediaDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+      var themeMode = "auto";
+      try {
+        var saved = localStorage.getItem("weihai_theme_mode");
+        if (saved === "light" || saved === "dark" || saved === "auto") themeMode = saved;
+      } catch (e) {}
+
+      function getEffectiveTheme(mode) {
+        if (mode === "light" || mode === "dark") return mode;
+        if (mediaDark && mediaDark.matches) return "dark";
+        var bjHour = (new Date(Date.now() + 8 * 3600000)).getUTCHours();
+        return (bjHour >= 18 || bjHour < 6) ? "dark" : "light";
+      }
+
+      function applyTheme() {
+        var eff = getEffectiveTheme(themeMode);
+        root.setAttribute("data-theme", eff);
+        if (themeMode === "auto") {
+          themeIcon.textContent = eff === "dark" ? "☾" : "☀";
+          themeLabel.textContent = "自动";
+        } else if (themeMode === "dark") {
+          themeIcon.textContent = "☾";
+          themeLabel.textContent = "深色";
+        } else {
+          themeIcon.textContent = "☀";
+          themeLabel.textContent = "浅色";
+        }
+      }
+
+      applyTheme();
+      if (mediaDark && mediaDark.addEventListener) {
+        mediaDark.addEventListener("change", applyTheme);
+      }
+      themeBtn.addEventListener("click", function () {
+        themeMode = themeMode === "auto" ? "light" : (themeMode === "light" ? "dark" : "auto");
+        try { localStorage.setItem("weihai_theme_mode", themeMode); } catch (e) {}
+        applyTheme();
+      });
+
+      function buildAmapMarkerUrl(name, lng, lat) {
+        return "https://uri.amap.com/marker?position=" + encodeURIComponent(lng + "," + lat) +
+          "&name=" + encodeURIComponent(name) +
+          "&coordinate=gaode&callnative=1";
+      }
+
+      function buildAmapNavUrl(fromLng, fromLat, fromName, toLng, toLat, toName, mode) {
+        return "https://uri.amap.com/navigation?from=" +
+          encodeURIComponent(fromLng + "," + fromLat + "," + fromName) +
+          "&to=" + encodeURIComponent(toLng + "," + toLat + "," + toName) +
+          "&mode=" + (mode || "car") +
+          "&policy=1&coordinate=gaode&callnative=1";
+      }
+
+      function buildAmapMultiUrl(points, mode) {
+        var first = points[0];
+        var last = points[points.length - 1];
+        var url = "https://uri.amap.com/navigation?from=" +
+          encodeURIComponent(first.lng + "," + first.lat + "," + first.name) +
+          "&to=" + encodeURIComponent(last.lng + "," + last.lat + "," + last.name);
+        if (points.length > 2) {
+          var mid = points[1];
+          url += "&via=" + encodeURIComponent(mid.lng + "," + mid.lat + "," + mid.name);
+        }
+        return url + "&mode=" + (mode || "car") + "&policy=1&coordinate=gaode&callnative=1";
+      }
+
+      var DAY_ROUTES = {
+        day1: {
+          mode: "car",
+          points: [
+            { name: "威海北站", lng: "122.054569", lat: "37.530552" },
+            { name: "山大夜市周边", lng: "122.058821", lat: "37.534987" },
+            { name: "国际海景城西区A栋", lng: "122.037282", lat: "37.547381" }
+          ]
+        },
+        day2: {
+          mode: "car",
+          points: [
+            { name: "国际海景城西区A栋", lng: "122.037282", lat: "37.547381" },
+            { name: "烟墩角村", lng: "122.583194", lat: "37.349012" },
+            { name: "韩乐坊夜市", lng: "122.159751", lat: "37.434294" }
+          ]
+        },
+        day3: {
+          mode: "walk",
+          points: [
+            { name: "国际海景城西区A栋", lng: "122.037282", lat: "37.547381" },
+            { name: "火炬八街", lng: "122.036514", lat: "37.549412" },
+            { name: "威海国际海水浴场", lng: "122.042254", lat: "37.544638" }
+          ]
+        }
+      };
+
+      var placeEls = document.querySelectorAll("[data-amap-name]");
+      for (var i = 0; i < placeEls.length; i++) {
+        (function (el) {
+          var name = el.getAttribute("data-amap-name");
+          var lng = el.getAttribute("data-amap-lng");
+          var lat = el.getAttribute("data-amap-lat");
+          var url = buildAmapMarkerUrl(name, lng, lat);
+          if (el.tagName.toLowerCase() === "a") {
+            el.setAttribute("href", url);
+            el.setAttribute("target", "_blank");
+            el.setAttribute("rel", "noopener");
+            el.setAttribute("title", "在高德地图中打开：" + name);
+          } else {
+            el.setAttribute("role", "link");
+            el.setAttribute("tabindex", "0");
+            el.addEventListener("click", function () {
+              window.open(url, "_blank", "noopener");
+            });
+            el.addEventListener("keydown", function (ev) {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                window.open(url, "_blank", "noopener");
+              }
+            });
+          }
+        })(placeEls[i]);
+      }
+
+      var routeBtns = document.querySelectorAll("[data-amap-route]");
+      for (var r = 0; r < routeBtns.length; r++) {
+        var key = routeBtns[r].getAttribute("data-amap-route");
+        var cfg = DAY_ROUTES[key];
+        if (cfg) {
+          routeBtns[r].setAttribute("href", buildAmapMultiUrl(cfg.points, cfg.mode));
+        }
+      }
+
+      var legEls = document.querySelectorAll("[data-amap-leg]");
+      for (var l = 0; l < legEls.length; l++) {
+        var parts = legEls[l].getAttribute("data-amap-leg").split("|");
+        if (parts.length === 2) {
+          var a = parts[0].split(",");
+          var b = parts[1].split(",");
+          legEls[l].setAttribute("href", buildAmapNavUrl(a[0], a[1], a[2], b[0], b[1], b[2], "car"));
+        }
+      }
+
+      var toggles = document.querySelectorAll(".day-map-toggle");
+      for (var t = 0; t < toggles.length; t++) {
+        toggles[t].addEventListener("click", function () {
+          var targetId = this.getAttribute("data-target");
+          var panel = document.getElementById(targetId);
+          if (!panel) return;
+          var isOpen = panel.classList.toggle("open");
+          this.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          this.textContent = isOpen ? "收起当日路线图" : "展开当日路线图";
+        });
+      }
+
+      var SCHEDULE = [
+        {
+          iso: "2027-01-01T00:10:00+08:00",
+          title: "上海虹桥站发车 · K4390 → 青岛北",
+          meta: "01月01日 00:10 (UTC+8) · 二等座静音车厢",
+          hint: "提前 30 分钟进站安检，带齐身份证、暖宝宝与防滑靴",
+          place: { name: "上海虹桥火车站", lng: "121.320445", lat: "31.194087" }
+        },
+        {
+          iso: "2027-01-01T05:01:00+08:00",
+          title: "抵达青岛北站 · 站内中转候车",
+          meta: "01月01日 05:01 – 09:27 (UTC+8) · 中转 4小时26分",
+          hint: "凌晨室外极冷，就在候车厅保暖休息、吃早饭并充满电",
+          place: { name: "青岛北站", lng: "120.374642", lat: "36.169573" }
+        },
+        {
+          iso: "2027-01-01T09:27:00+08:00",
+          title: "青岛北站发车 · K6083 → 威海北",
+          meta: "01月01日 09:27 (UTC+8) · 11:10 威海北提前下车",
+          hint: "上车后定好 11:00 闹钟，威海北仅停靠 2 分钟",
+          place: { name: "青岛北站", lng: "120.374642", lat: "36.169573" }
+        },
+        {
+          iso: "2027-01-01T11:10:00+08:00",
+          title: "K6083 威海北站提前下车",
+          meta: "01月01日 11:10 – 11:12 (UTC+8) · 仅停 2 分钟",
+          hint: "下车后打车约 6 分钟去山大西门周边室内馆子吃热乎午饭",
+          place: { name: "威海北站", lng: "122.054569", lat: "37.530552" }
+        },
+        {
+          iso: "2027-01-01T11:30:00+08:00",
+          title: "山大夜市周边室内餐馆午饭",
+          meta: "01月01日 11:30 – 13:30 (UTC+8)",
+          hint: "山大夜市晚上才出摊，中午就近吃鲅鱼水饺/海鲜面等 14:00 入住",
+          place: { name: "山大夜市", lng: "122.058821", lat: "37.534987" }
+        },
+        {
+          iso: "2027-01-01T14:00:00+08:00",
+          title: "国际海景城西区-A栋 办理入住",
+          meta: "01月01日 14:00 (UTC+8) · 获取开门密码",
+          hint: "放行李换防滑鞋，步行下楼逛火炬八街与国际海水浴场",
+          place: { name: "威海环翠区国际海景城西区A栋", lng: "122.037282", lat: "37.547381" }
+        },
+        {
+          iso: "2027-01-01T14:40:00+08:00",
+          title: "火炬八街 & 国际海水浴场赏雪海",
+          meta: "01月01日 14:40 – 16:40 (UTC+8) · 日落约 16:43",
+          hint: "坡道结冰小心脚下，海边风大可随时进临海咖啡店取暖",
+          place: { name: "火炬八街", lng: "122.036514", lat: "37.549412" }
+        },
+        {
+          iso: "2027-01-02T09:30:00+08:00",
+          title: "荣成东线出发 · 那香海 → 布鲁威斯号 → 烟墩角",
+          meta: "01月02日 09:30 (UTC+8) · 国际海景城上车",
+          hint: "确认小团含烟墩角村且傍晚顺路韩乐坊下车，带上充电宝和暖宝宝",
+          place: { name: "那香海钻石沙滩浴场", lng: "122.411955", lat: "37.419138" }
+        },
+        {
+          iso: "2027-01-02T14:30:00+08:00",
+          title: "烟墩角村看大天鹅与海草房",
+          meta: "01月02日 14:30 – 16:40 (UTC+8) · 日落约 16:44",
+          hint: "投喂用村口玉米粒别喂面包，16:45 后动身回经区韩乐坊",
+          place: { name: "烟墩角村", lng: "122.583194", lat: "37.349012" }
+        },
+        {
+          iso: "2027-01-02T18:15:00+08:00",
+          title: "韩乐坊韩餐晚饭 + 逛夜市",
+          meta: "01月02日 18:15 – 20:30 (UTC+8)",
+          hint: "返程路上先线上取号少排队，吃完逛完打车回火炬八街民宿",
+          place: { name: "韩乐坊夜市", lng: "122.159751", lat: "37.434294" }
+        },
+        {
+          iso: "2027-01-03T08:00:00+08:00",
+          title: "晴雪清晨 · 无人火炬八街补拍",
+          meta: "01月03日 08:00 – 09:15 (UTC+8) · 天气转晴",
+          hint: "上午 9 点前光线通透人最少，拍完吃早饭准备 12:00 前退房",
+          place: { name: "火炬八街", lng: "122.036514", lat: "37.549412" }
+        },
+        {
+          iso: "2027-01-03T12:00:00+08:00",
+          title: "国际海景城民宿离店",
+          meta: "01月03日 12:00 前 (UTC+8) · 返程票待更新",
+          hint: "核对身份证与充电器别遗落，按返程车次/航班前往北站或机场",
+          place: { name: "威海北站", lng: "122.054569", lat: "37.530552" }
+        }
+      ];
+
+      var elStatus = document.getElementById("focusStatus");
+      var elClock = document.getElementById("bjClock");
+      var elTitle = document.getElementById("focusTitle");
+      var elMeta = document.getElementById("focusMeta");
+      var elHint = document.getElementById("focusHint");
+      var elNav = document.getElementById("focusNavBtn");
+      var elD = document.getElementById("cdDays");
+      var elH = document.getElementById("cdHours");
+      var elM = document.getElementById("cdMins");
+      var elS = document.getElementById("cdSecs");
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function formatBjNow(ms) {
+        var d = new Date(ms + 8 * 3600000);
+        return "北京时间 " +
+          pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()) + " " +
+          pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes()) + ":" + pad2(d.getUTCSeconds()) +
+          " (UTC+8)";
+      }
+
+      var lastKey = "";
+      function tick() {
+        var now = Date.now();
+        elClock.textContent = formatBjNow(now);
+
+        var next = null;
+        for (var k = 0; k < SCHEDULE.length; k++) {
+          var t = Date.parse(SCHEDULE[k].iso);
+          if (t > now) {
+            next = { item: SCHEDULE[k], ts: t };
+            break;
+          }
+        }
+
+        if (!next) {
+          if (lastKey !== "done") {
+            lastKey = "done";
+            elStatus.textContent = "行程已收官";
+            elTitle.textContent = "威海元旦双人之旅圆满结束";
+            elMeta.textContent = "2027.01.01 – 01.03 · 平安返沪";
+            elHint.textContent = "感谢这趟威海看雪看天鹅的冬日小长假";
+            elNav.style.display = "none";
+          }
+          elD.textContent = "00";
+          elH.textContent = "00";
+          elM.textContent = "00";
+          elS.textContent = "00";
+          return;
+        }
+
+        var diffSec = Math.max(0, Math.floor((next.ts - now) / 1000));
+        var days = Math.floor(diffSec / 86400);
+        var hours = Math.floor((diffSec % 86400) / 3600);
+        var mins = Math.floor((diffSec % 3600) / 60);
+        var secs = diffSec % 60;
+
+        elD.textContent = pad2(days);
+        elH.textContent = pad2(hours);
+        elM.textContent = pad2(mins);
+        elS.textContent = pad2(secs);
+
+        if (lastKey !== next.item.iso) {
+          lastKey = next.item.iso;
+          elStatus.textContent = "此刻关注 · 下一程";
+          elTitle.textContent = next.item.title;
+          elMeta.textContent = next.item.meta;
+          elHint.textContent = next.item.hint;
+          elNav.style.display = "inline-flex";
+          elNav.textContent = "高德导航 · " + next.item.place.name;
+          elNav.setAttribute(
+            "href",
+            buildAmapMarkerUrl(next.item.place.name, next.item.place.lng, next.item.place.lat)
+          );
+        }
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
